@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detection Results - Fish Disease Detection</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="text-center py-4">
+            <h1 class="display-5 fw-bold gradient-text">
+                <i class="fas fa-chart-bar me-2"></i>Detection Results
+            </h1>
+        </header>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <!-- Results Card -->
+                <div class="card result-card shadow-lg mb-4">
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <!-- Uploaded Image Section -->
+                            <div class="col-md-5 mb-4 mb-md-0">
+                                <h5 class="mb-3 fw-bold">
+                                    <i class="fas fa-image me-2"></i>Uploaded Image
+                                </h5>
+                                <div class="uploaded-image-container">
+                                    <img src="{{ url_for('uploaded_file', filename=filename) }}" alt="Uploaded Fish"
+                                        class="img-fluid rounded shadow-sm">
+                                </div>
+                            </div>
+
+                            <!-- Prediction Results Section -->
+                            <div class="col-md-7">
+                                <h5 class="mb-4 fw-bold">
+                                    <i class="fas fa-clipboard-check me-2"></i>Prediction Results
+                                </h5>
+
+                                <!-- Status Badge -->
+                                <div class="mb-4">
+                                    {% if result.status == 'Healthy' %}
+                                    <div class="alert alert-success result-alert" role="alert">
+                                        <div class="d-flex align-items-center">
+                                            <div class="result-icon me-3">
+                                                <i class="fas fa-check-circle fa-3x"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="alert-heading mb-1">
+                                                    <i class="fas fa-heart me-2"></i>Healthy Fish
+                                                </h4>
+                                                <p class="mb-0">No disease detected. The fish appears to be in good
+                                                    health.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <div class="alert alert-danger result-alert" role="alert">
+                                        <div class="d-flex align-items-center">
+                                            <div class="result-icon me-3">
+                                                <i class="fas fa-exclamation-triangle fa-3x"></i>
+                                            </div>
+                                            <div>
+                                                <h4 class="alert-heading mb-1">
+                                                    <i class="fas fa-virus me-2"></i>Diseased Fish Detected
+                                                </h4>
+                                                <p class="mb-0">Disease has been identified. See details below.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Detailed Results -->
+                                <div class="result-details">
+                                    {% if result.status == 'Healthy' %}
+                                    <!-- Healthy Fish Details -->
+                                    <div class="detail-item">
+                                        <div class="detail-label">
+                                            <i class="fas fa-tag me-2"></i>Classification:
+                                        </div>
+                                        <div class="detail-value">
+                                            <span class="badge bg-success fs-6">{{ result.label }}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="detail-item">
+                                        <div class="detail-label">
+                                            <i class="fas fa-percentage me-2"></i>Confidence:
+                                        </div>
+                                        <div class="detail-value">
+                                            <div class="progress" style="height: 30px;">
+                                                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                                                    role="progressbar" style="width: {{ result.confidence }}%"
+                                                    aria-valuenow="{{ result.confidence }}" aria-valuemin="0"
+                                                    aria-valuemax="100">
+                                                    <strong>{{ result.confidence }}%</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {% else %}
+                                    <!-- Diseased Fish Details -->
+                                    <div class="detail-item">
+                                        <div class="detail-label">
+                                            <i class="fas fa-tag me-2"></i>Classification:
+                                        </div>
+                                        <div class="detail-value">
+                                            <span class="badge bg-danger fs-6">{{ result.label }}</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="detail-item">
+                                        <div class="detail-label">
+                                            <i class="fas fa-disease me-2"></i>Disease Type:
+                                        </div>
+                                        <div class="detail-value">
+                                            <span class="badge bg-warning text-dark fs-6">
+                                                <i class="fas fa-bacteria me-1"></i>{{ result.disease_type }}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    <div class="detail-item">
+                                        <div class="detail-label">
+                                            <i class="fas fa-percentage me-2"></i>Confidence:
+                                        </div>
+                                        <div class="detail-value">
+                                            <div class="progress" style="height: 30px;">
+                                                <div class="progress-bar bg-danger progress-bar-striped progress-bar-animated"
+                                                    role="progressbar" style="width: {{ result.confidence }}%"
+                                                    aria-valuenow="{{ result.confidence }}" aria-valuemin="0"
+                                                    aria-valuemax="100">
+                                                    <strong>{{ result.confidence }}%</strong>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                <!-- Action Buttons -->
+                                <div class="mt-4 d-grid gap-2">
+                                    <a href="{{ url_for('index') }}" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-redo me-2"></i>Analyze Another Image
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Model Information -->
+                <div class="card info-card shadow-sm">
+                    <div class="card-body">
+                        <h6 class="card-title fw-bold mb-3">
+                            <i class="fas fa-info-circle me-2"></i>About the Detection Process
+                        </h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p class="mb-2">
+                                    <i class="fas fa-caret-right me-2 text-primary"></i>
+                                    <strong>Stage-1:</strong> Binary classification (Healthy vs Diseased)
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-caret-right me-2 text-primary"></i>
+                                    <strong>Stage-2:</strong> Multi-class disease classification
+                                </p>
+                            </div>
+                            <div class="col-md-6">
+                                <p class="mb-2">
+                                    <i class="fas fa-caret-right me-2 text-success"></i>
+                                    <strong>Model:</strong> MobileNetV2
+                                </p>
+                                <p class="mb-2">
+                                    <i class="fas fa-caret-right me-2 text-success"></i>
+                                    <strong>Input:</strong> 224×224 RGB images
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center py-4 mt-4">
+            <p class="text-muted mb-0">
+                <i class="fas fa-graduation-cap me-2"></i>
+                Minor Project-II | Fish Disease Detection using Deep Learning
+            </p>
+        </footer>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

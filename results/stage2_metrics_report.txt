@@ -1,0 +1,12 @@
+Stage-2 Classification Report (Disease Types)
+
+              precision    recall  f1-score   support
+
+   Bacterial       0.80      0.86      0.83       750
+      Fungal       0.74      0.74      0.74       250
+   Parasitic       0.75      0.70      0.72       250
+       Viral       0.70      0.59      0.64       247
+
+    accuracy                           0.77      1497
+   macro avg       0.75      0.72      0.73      1497
+weighted avg       0.77      0.77      0.77      1497

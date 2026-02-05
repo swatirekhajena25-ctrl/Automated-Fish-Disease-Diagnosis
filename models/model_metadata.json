@@ -1,0 +1,36 @@
+{
+    "stage1": {
+        "best_architecture": "MobileNetV2",
+        "model_path": "stage1_best_model.h5",
+        "classes": [
+            "diseased",
+            "healthy"
+        ],
+        "class_indices": {
+            "diseased": 0,
+            "healthy": 1
+        },
+        "input_size": 224,
+        "validation_accuracy": 0.9713467048710601,
+        "f1_score": 0.9713467048710601
+    },
+    "stage2": {
+        "best_architecture": "MobileNetV2",
+        "model_path": "stage2_best_model.h5",
+        "classes": [
+            "bacterial",
+            "fungal",
+            "parasitic",
+            "viral"
+        ],
+        "class_indices": {
+            "bacterial": 0,
+            "fungal": 1,
+            "parasitic": 2,
+            "viral": 3
+        },
+        "input_size": 224,
+        "validation_accuracy": 0.6120401337792643,
+        "f1_score": 0.6087802822383666
+    }
+}
