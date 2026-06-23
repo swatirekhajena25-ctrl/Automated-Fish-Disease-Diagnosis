@@ -1,10 +1,11 @@
-Stage-1 Classification Report (Healthy vs Diseased)
+Stage-1 Classification Report (MobileNetV2)
+==================================================
 
               precision    recall  f1-score   support
 
-    Diseased       0.95      0.86      0.90      1497
-     Healthy       0.47      0.73      0.57       250
+    Diseased       0.99      0.99      0.99       299
+     Healthy       0.92      0.96      0.94        50
 
-    accuracy                           0.84      1747
-   macro avg       0.71      0.80      0.74      1747
-weighted avg       0.88      0.84      0.86      1747
+    accuracy                           0.98       349
+   macro avg       0.96      0.97      0.97       349
+weighted avg       0.98      0.98      0.98       349

@@ -1,6 +1,6 @@
 """
+Minor Project-II 
 Flask Web Application for Two-Stage Fish Disease Detection
-Author: Minor Project-II Team Tia
 Description: Uses MobileNetV2 models for binary (Healthy/Diseased) and multi-class disease classification
 """
 
@@ -16,7 +16,7 @@ import os
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'fish-disease-detection-secret-key-2026'
 app.config['UPLOAD_FOLDER'] = 'uploads'
-app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  
 app.config['ALLOWED_EXTENSIONS'] = {'png', 'jpg', 'jpeg'}
 
 # Image preprocessing constants
@@ -47,30 +47,14 @@ except Exception as e:
 # ==================== Helper Functions ====================
 
 def allowed_file(filename):
-    """
-    Check if uploaded file has an allowed extension
-    Args:
-        filename: Name of the uploaded file
-    Returns:
-        Boolean indicating if file type is allowed
-    """
+    
+    
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in app.config['ALLOWED_EXTENSIONS']
 
 
 def preprocess_image(img_path):
-    """
-    Preprocess image for CNN model input
-    - Resize to 224x224
-    - Convert to array
-    - Normalize pixel values (0-1)
-    - Add batch dimension
-    
-    Args:
-        img_path: Path to the image file
-    Returns:
-        Preprocessed image array ready for model prediction
-    """
+   
     img = image.load_img(img_path, target_size=(IMG_SIZE, IMG_SIZE))
     img_array = image.img_to_array(img)
     img_array = img_array / 255.0  # Normalize to [0, 1]
@@ -81,14 +65,6 @@ def preprocess_image(img_path):
 def stage1_predict(img_path):
     """
     Stage-1: Binary classification (Healthy vs Diseased)
-    
-    Note: Model was trained with class mapping {'diseased': 0, 'healthy': 1}
-    Therefore, prediction >= 0.5 means Healthy, < 0.5 means Diseased
-    
-    Args:
-        img_path: Path to the image file
-    Returns:
-        Tuple of (prediction_label, confidence_score)
     """
     img_array = preprocess_image(img_path)
     prediction = stage1_model.predict(img_array, verbose=0)[0][0]
@@ -103,11 +79,6 @@ def stage1_predict(img_path):
 def stage2_predict(img_path):
     """
     Stage-2: Multi-class disease classification
-    
-    Args:
-        img_path: Path to the image file
-    Returns:
-        Tuple of (disease_type, confidence_score)
     """
     img_array = preprocess_image(img_path)
     predictions = stage2_model.predict(img_array, verbose=0)[0]
@@ -125,11 +96,6 @@ def predict_fish_health(img_path):
     Two-stage prediction pipeline:
     1. Stage-1: Determine if fish is Healthy or Diseased
     2. Stage-2: If diseased, classify the disease type
-    
-    Args:
-        img_path: Path to the image file
-    Returns:
-        Dictionary containing prediction results
     """
     # Stage-1 prediction
     stage1_result, stage1_conf = stage1_predict(img_path)
